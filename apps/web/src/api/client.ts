@@ -26,8 +26,10 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(path, { ...options, headers });
-  const text = await response.text();
+const response = await fetch(
+  `${import.meta.env.VITE_API_URL ?? ''}${path}`,
+  { ...options, headers }
+);  const text = await response.text();
   let data: unknown = null;
   if (text) {
     try {
@@ -59,8 +61,10 @@ export async function apiFetchBlob(
   };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(path, { ...options, headers });
-  if (!response.ok) {
+const response = await fetch(
+  `${import.meta.env.VITE_API_URL ?? ''}${path}`,
+  { ...options, headers }
+);  if (!response.ok) {
     const text = await response.text();
     let data: unknown = null;
     if (text) {
